@@ -1,0 +1,41 @@
+name: A4 Screenshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: '要截图的网页链接'
+        required: true
+        default: 'https://example.com'
+
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 🧾 Checkout
+        uses: actions/checkout@v4
+
+      - name: 🟢 Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 📦 Install dependencies
+        run: |
+          npm init -y
+          npm install playwright
+
+      - name: 🎭 Install browsers
+        run: npx playwright install --with-deps
+
+      - name: ✨ Run screenshot script
+        run: node screenshot.js
+        env:
+          TARGET_URL: ${{ github.event.inputs.url }}
+
+      - name: 📤 Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: a4-screenshot
+          path: a4.png
