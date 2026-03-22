@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Au Pale Vodka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&family=Noto+Serif+SC:wght@200;300;400&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; overflow: hidden; }
+
+  :root {
+    --bg: #0d1220;
+    --text: #f0ede4;
+    --text-mid: #c8c4b8;
+    --text-light: #8a8c98;
+  }
+
+  html, body {
+    width: 100%;
+    font-family: 'Jost', sans-serif;
+  }
+
+  /* ── Background image — replace path as needed ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url('https://s3.bmp.ovh/2026/03/22/lfnSzRsT.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+
+  
+
+  /* ════════════════════════════
+     CONTOUR BACKGROUND
+  ════════════════════════════ */
+  .contour-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* Main SVG contour layer — scaled up so blur edges don't show */
+  .contour-bg svg {
+    width: 110%;
+    height: 110%;
+    margin: -5%;
+    filter: blur(22px);
+  }
+
+  /* Atmospheric colour wash — cool blue-purple fallback matching photo palette */
+  .contour-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 72% 52% at 65% 20%, rgba(80,100,180,0.55) 0%, transparent 65%),
+      radial-gradient(ellipse 55% 55% at 15% 70%, rgba(60,80,160,0.45) 0%, transparent 62%),
+      radial-gradient(ellipse 60% 40% at 80% 68%, rgba(120,80,160,0.38) 0%, transparent 60%),
+      radial-gradient(ellipse 90% 90% at 50% 50%, rgba(10,14,32,0.15) 0%, transparent 100%);
+  }
+
+  /* ════════════════════════════
+     PAGE
+  ════════════════════════════ */
+  .page {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* ════════════════════════════
+     NAV
+  ════════════════════════════ */
+  nav {
+    position: relative;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px 16px;
+    background: transparent;
+    flex-shrink: 0;
+  }
+
+  .nav-link {
+    font-family: 'Jost', sans-serif;
+    font-size: 8.5px;
+    font-weight: 400;
+    letter-spacing: 0.20em;
+    color: var(--text);
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .nav-brand {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+  }
+
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+
+  .menu-btn span {
+    font-family: 'Jost', sans-serif;
+    font-size: 8.5px;
+    font-weight: 400;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  .menu-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5px;
+  }
+
+  .menu-lines i {
+    display: block;
+    width: 15px;
+    height: 1px;
+    background: var(--text);
+  }
+
+  /* ════════════════════════════
+     HERO
+  ════════════════════════════ */
+  .hero {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 80px;
+    overflow: hidden;
+  }
+
+  /* ── Headline ── */
+  .headline-wrap {
+    position: relative;
+    z-index: 10;
+    padding: 16px 0 0;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Bilingual layering layout:
+     Two lines form an asymmetric diagonal, visually centred
+     by balancing the left-offset of line-1 against right-offset of line-2.
+     The entire block is centred via margin:auto on .title-block.
+  */
+  .title-block {
+    position: relative;
+    /* Width = widest line. We use inline-block so it shrinks to content,
+       then centre it in the parent with flex. */
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* Centre the whole asymmetric block horizontally */
+    margin: 0 auto;
+  }
+
+  .title-block-outer {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0 24px;
+  }
+
+  /* Chinese main title lines */
+  .title-line {
+    display: block;
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
+    font-weight: 200;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.18;
+    white-space: nowrap;
+    font-size: 36px;
+    letter-spacing: 0.26em;
+  }
+
+  /* Line 1: anchored to the left of the block */
+  .title-line-1 {
+    padding-left: 0;
+    animation: slideInLeft 1.1s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  /* Line 2: shifted right, flex row so colophon trails naturally */
+  .title-line-2 {
+    padding-left: 72px;
+    margin-top: 8px;
+    animation: slideInRight 1.2s 0.15s cubic-bezier(0.22,1,0.36,1) both;
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 0;
+  }
+
+  /* ── Colophon 落款 ──
+     Hangs below the end of line-2 like a classical poem colophon.
+     Uses align-items:flex-end so the colophon's bottom aligns with
+     the poem text baseline, then its own height extends downward.
+  */
+  .colophon {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    /* Small gap from the last character */
+    margin-left: 14px;
+    /* Push the colophon DOWN so it drops below the poem line */
+    margin-bottom: -52px;
+    animation: colophonDrop 1.5s 0.6s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  /* Fine horizontal bridge line connecting poem to colophon */
+  .colophon-bridge {
+    display: block;
+    width: 1px;
+    height: 20px;
+    background: linear-gradient(
+      to bottom,
+      rgba(240,237,228,0.50) 0%,
+      rgba(240,237,228,0.18) 100%
+    );
+    margin-bottom: 6px;
+  }
+
+  /* 鸿鹄组 — vertical, smaller than poem, clearly secondary */
+  .colophon-text {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.30em;
+    /* Slightly warmer/darker than the dim grey, but well below poem weight */
+    color: rgba(240,237,228,0.72);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    line-height: 1.0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Tiny dot accent at the bottom of the colophon */
+  .colophon-dot {
+    display: block;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(240,237,228,0.38);
+    margin-top: 8px;
+  }
+
+  /* English subtitle */
+  .title-en {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-size: 7px;
+    font-weight: 300;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-align: center;
+    margin-top: 18px;
+    opacity: 0.68;
+    animation: fadeIn 1.5s 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-18px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(18px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes colophonDrop {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 0.68; }
+  }
+
+  h1 { display: contents; }
+
+  /* ════════════════════════════
+     MEMBERS
+  ════════════════════════════ */
+  .members {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .members-label {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.40em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .members-list {
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    align-items: center;
+  }
+
+  .members-list li {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    color: var(--text);
+    padding: 0 14px;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* thin separator between names */
+  .members-list li + li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 10px;
+    background: rgba(240,237,228,0.22);
+  }
+
+  .members-divider {
+    width: 32px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(240,237,228,0.25), transparent);
+    margin: 0 auto 32px;
+  }
+
+  /* ════════════════════════════
+     MANIFESTO
+  ════════════════════════════ */
+  .manifesto {
+    padding: 24px 32px 32px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    background: rgba(6, 10, 24, 0.52);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+
+  .manifesto-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .manifesto-label-zh {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.45em;
+    color: var(--text);
+  }
+
+  .manifesto-label-en {
+    font-family: 'Jost', sans-serif;
+    font-size: 6.5px;
+    font-weight: 300;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    opacity: 0.65;
+  }
+
+  .manifesto-body {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 11px;
+    font-weight: 200;
+    letter-spacing: 0.08em;
+    line-height: 2.0;
+    color: var(--text-mid);
+    text-align: center;
+  }
+
+  /* ════════════════════════════
+     ANIMATIONS
+  ════════════════════════════ */
+  @keyframes floatA {
+    0%, 100% { transform: rotate(-4.5deg) translateY(0);   }
+    50%       { transform: rotate(-4.5deg) translateY(-9px); }
+  }
+  @keyframes floatB {
+    0%, 100% { transform: rotate(5.5deg) translateY(0);    }
+    50%       { transform: rotate(5.5deg) translateY(-11px); }
+  }
+
+  /* ── Fade-up ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1),
+                transform 0.9s cubic-bezier(0.22,1,0.36,1);
+  }
+  .fade-up.vis { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ══ CONTOUR BACKGROUND SVG ══ -->
+<div class="contour-bg">
+<svg viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- Soft inner glow fills behind the contour rings -->
+  <radialGradient id="rg1" cx="63%" cy="24%" r="36%" gradientUnits="objectBoundingBox">
+    <stop offset="0%"   stop-color="#8aba85" stop-opacity="0.90"/>
+    <stop offset="60%"  stop-color="#a8cc9e" stop-opacity="0.50"/>
+    <stop offset="100%" stop-color="#b2d0aa" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="rg2" cx="17%" cy="66%" r="34%" gradientUnits="objectBoundingBox">
+    <stop offset="0%"   stop-color="#84b47c" stop-opacity="0.85"/>
+    <stop offset="60%"  stop-color="#a0c896" stop-opacity="0.44"/>
+    <stop offset="100%" stop-color="#aaccaa" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="rg3" cx="78%" cy="72%" r="30%" gradientUnits="objectBoundingBox">
+    <stop offset="0%"   stop-color="#8cba84" stop-opacity="0.75"/>
+    <stop offset="100%" stop-color="#9abf93" stop-opacity="0"/>
+  </radialGradient>
+
+  <filter id="bf" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <filter id="bf2" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="4"/>
+  </filter>
+</defs>
+
+<!-- ─── FILL ZONES (blurred colour "pools") ─── -->
+<ellipse cx="271" cy="215"  rx="170" ry="130" fill="url(#rg1)" filter="url(#bf)"/>
+<ellipse cx="72"  cy="592"  rx="148" ry="112" fill="url(#rg2)" filter="url(#bf)"/>
+<ellipse cx="336" cy="648"  rx="130" ry="98"  fill="url(#rg3)" filter="url(#bf)"/>
+
+<!-- ─── CLUSTER 1 – upper right ─── -->
+<g stroke="#7fa876" stroke-width="0.85" fill="none" opacity="0.28" filter="url(#bf2)">
+  <path d="M170,68 C228,38 346,42 392,95 C438,148 425,228 378,258 C331,288 232,282 192,246 C148,206 128,104 170,68Z"/>
+  <path d="M186,84 C239,56 342,60 384,108 C426,156 414,228 370,255 C326,282 238,275 200,242 C160,206 148,116 186,84Z"/>
+  <path d="M204,102 C252,76 338,80 376,122 C414,164 403,227 362,251 C321,276 244,268 208,238 C170,205 164,130 204,102Z"/>
+  <path d="M222,120 C264,96 334,100 368,136 C402,172 392,226 354,248 C316,270 250,262 216,234 C180,204 178,146 222,120Z"/>
+  <path d="M240,138 C277,117 329,120 358,151 C387,181 378,225 344,244 C310,264 254,256 224,230 C192,202 196,162 240,138Z"/>
+  <path d="M258,155 C290,137 326,140 350,165 C374,190 366,224 336,241 C306,258 258,250 232,227 C205,202 216,175 258,155Z"/>
+  <path d="M274,172 C300,157 328,160 347,180 C366,200 358,224 330,238 C302,252 264,244 242,224 C220,203 242,188 274,172Z"/>
+  <path d="M288,188 C309,175 330,178 344,195 C358,212 352,230 327,240 C302,251 272,243 253,226 C234,208 260,202 288,188Z"/>
+</g>
+
+<!-- ─── CLUSTER 2 – left mid ─── -->
+<g stroke="#78a870" stroke-width="0.85" fill="none" opacity="0.22" filter="url(#bf2)">
+  <path d="M-45,472 C5,432 102,422 148,458 C194,494 198,568 162,606 C126,644 38,648 -4,618 C-46,588 -46,528 -45,472Z"/>
+  <path d="M-28,484 C18,446 108,436 150,470 C192,504 195,570 161,606 C127,641 44,644 4,615 C-28,589 -26,530 -28,484Z"/>
+  <path d="M-10,498 C32,462 112,452 150,484 C188,515 190,572 158,605 C126,638 50,640 12,613 C-18,588 -14,544 -10,498Z"/>
+  <path d="M8,512 C46,478 114,469 150,498 C186,527 188,574 157,604 C126,634 56,636 20,611 C-8,588 -4,550 8,512Z"/>
+  <path d="M24,526 C58,494 116,486 150,512 C184,538 185,575 156,603 C127,631 62,632 28,609 C2,589 4,558 24,526Z"/>
+  <path d="M40,540 C68,512 118,504 150,526 C182,548 182,576 155,602 C128,627 67,628 36,607 C8,588 12,568 40,540Z"/>
+  <path d="M54,554 C78,529 119,522 150,541 C181,560 180,578 154,600 C128,623 72,623 44,604 C18,586 22,578 54,554Z"/>
+</g>
+
+<!-- ─── CLUSTER 3 – lower right ─── -->
+<g stroke="#80ab78" stroke-width="0.80" fill="none" opacity="0.20" filter="url(#bf2)">
+  <path d="M278,578 C334,545 422,550 452,594 C482,638 460,708 414,730 C368,753 295,745 264,712 C232,678 232,618 278,578Z"/>
+  <path d="M290,590 C342,559 422,563 450,603 C478,644 458,706 414,726 C370,747 300,739 271,709 C241,678 244,624 290,590Z"/>
+  <path d="M303,604 C350,575 420,579 446,614 C472,650 454,704 414,722 C374,741 306,733 278,706 C249,677 254,634 303,604Z"/>
+  <path d="M316,618 C358,591 418,595 442,625 C466,656 450,703 414,719 C378,736 312,728 286,703 C260,677 262,646 316,618Z"/>
+  <path d="M328,632 C364,607 416,611 438,637 C460,663 446,703 414,717 C382,731 317,723 294,700 C270,676 274,658 328,632Z"/>
+  <path d="M340,646 C371,623 413,628 433,649 C453,671 442,703 414,714 C386,726 323,718 302,697 C280,675 284,670 340,646Z"/>
+</g>
+
+<!-- ─── SMALL BACKGROUND CLUSTER – upper left ─── -->
+<g stroke="#86af7e" stroke-width="0.65" fill="none" opacity="0.14">
+  <path d="M-10,130 C20,108 78,104 108,128 C138,152 138,200 112,220 C86,240 34,238 8,218 C-16,198 -18,158 -10,130Z"/>
+  <path d="M2,140 C28,120 80,116 106,138 C132,160 132,200 108,218 C84,236 36,234 12,216 C-8,198 -8,162 2,140Z"/>
+  <path d="M12,150 C34,132 80,129 104,148 C128,167 127,200 104,216 C81,232 38,229 16,214 C-2,198 0,168 12,150Z"/>
+</g>
+
+<!-- ─── MID SCREEN SUBTLE LINES ─── -->
+<g stroke="#88ae80" stroke-width="0.6" fill="none" opacity="0.12">
+  <path d="M-5,310 C40,292 115,284 168,300 C221,316 248,345 226,372 C204,398 136,406 82,394 C28,381 -22,354 -5,310Z"/>
+  <path d="M8,320 C50,303 120,295 170,310 C219,325 244,350 223,373 C202,396 138,403 86,392 C33,380 -6,352 8,320Z"/>
+</g>
+
+</svg>
+</div>
+
+<!-- ══ PAGE ══ -->
+<div class="page">
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-link nav-brand">HONGHU</a>
+    <div class="menu-btn">
+      <span>Menu</span>
+      <div class="menu-lines"><i></i><i></i></div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <!-- Headline -->
+    <div class="headline-wrap">
+      <div class="title-block-outer">
+        <div class="title-block">
+          <span class="title-line title-line-1">于 寂 静 处，</span>
+          <div class="seal-row">
+            <div class="seal"><span class="seal-text">鸿鹄组</span></div>
+          </div>
+          <span class="title-line title-line-2">
+            <span class="poem-text">听 见 远 方 的 呼 唤</span>
+            <span class="colophon">
+              <span class="colophon-bridge"></span>
+              <span class="colophon-text">鸿鹄组</span>
+              <span class="colophon-dot"></span>
+            </span>
+          </span>
+        </div>
+      </div>
+      <span class="title-en">In the silence, we hear the call from afar.</span>
+    </div>
+
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto fade-up">
+    <div class="members">
+      <p class="members-label">小组成员</p>
+      <ul class="members-list">
+        <li>叶远臣</li>
+        <li>侯哲瀚</li>
+        <li>廖昱剀</li>
+        <li>高天</li>
+      </ul>
+    </div>
+    <div class="members-divider"></div>
+    <div class="manifesto-label">
+      <span class="manifesto-label-zh">鸿 鹄 之 志，不 坠 青 云</span>
+      <span class="manifesto-label-en">The ambition of a swan, undimmed by clouds.</span>
+    </div>
+    <p class="manifesto-body">
+远方是星辰与大海，追逐的脚步可能会停歇，但并不会停止。<br>翱翔吧，振翅高飞，去触及天上的星，<br>再回头望望，青春是否过得值得。
+    </p>
+  </section>
+
+</div>
+
+<script>
+  const items = document.querySelectorAll('.fade-up:not(.vis)');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('vis'), 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
